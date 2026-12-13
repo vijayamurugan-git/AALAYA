@@ -2,7 +2,10 @@ from flask import Flask, render_template, request, jsonify
 import requests, os, re, json
 from datetime import datetime
 
-app = Flask(__name__)
+_BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+_TEMPLATE_DIR = "templates" if os.path.isdir(os.path.join(_BASE_DIR, "templates")) else "."
+_STATIC_DIR = "static" if os.path.isdir(os.path.join(_BASE_DIR, "static")) else "."
+app = Flask(__name__, template_folder=_TEMPLATE_DIR, static_folder=_STATIC_DIR, static_url_path="/static")
 
 @app.after_request
 def add_cors_headers(response):
