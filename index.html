@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AALAYA — Property Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">A</div><div><b>AALAYA</b><small>PROPERTY INTELLIGENCE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-target="overview"><span>◈</span> Overview</button>
+    <button class="nav-item" data-target="assessment"><span>⌁</span> Risk assessment</button>
+    <button class="nav-item" data-target="technicians"><span>✳</span> Find technicians</button>
+    <button class="nav-item" data-target="assistant"><span>✧</span> AI assistant</button>
+    <div class="sidebar-bottom">
+      <div class="side-ai"><span class="pulse"></span><div><b>AALAYA intelligence</b><small id="ai-status">Checking local AI…</small></div></div>
+      <div class="side-foot">Built for clearer property decisions.</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">PROPERTY INTELLIGENCE PLATFORM</div><h1 id="page-title">Good decisions start with insight.</h1></div>
+      <div class="top-actions"><span class="live-pill"><i></i> LIVE DATA CONNECTORS</span><div class="avatar">PS</div></div>
+    </header>
+
+    <section id="overview" class="page active-page">
+      <div class="hero">
+        <div class="hero-copy"><div class="hero-kicker">A SMARTER WAY TO CARE FOR PROPERTY</div>
+          <h2>See the signal.<br><em>Act before the issue.</em></h2>
+          <p>One intelligent workspace for maintenance insight, local conditions and better property decisions.</p>
+          <button class="primary-btn" data-go="assessment">Run a property assessment <span>→</span></button>
+        </div>
+        <div class="hero-orb"><div class="orb-core">✧</div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-caption">AALAYA<br>INTELLIGENCE</div></div>
+      </div>
+
+      <div class="section-head"><div><div class="eyebrow">YOUR COMMAND CENTRE</div><h2>Property overview</h2></div><span class="subtle">Live context appears when a location is assessed</span></div>
+      <div class="metric-grid">
+        <article class="metric-card"><div class="metric-top"><span>Risk monitoring</span><span class="metric-icon">⌁</span></div><strong id="overview-risk">—</strong><small>Run an assessment to calculate a screening index</small></article>
+        <article class="metric-card"><div class="metric-top"><span>Local conditions</span><span class="metric-icon">☼</span></div><strong id="overview-weather">—</strong><small id="overview-weather-note">Waiting for a property location</small></article>
+        <article class="metric-card"><div class="metric-top"><span>AI availability</span><span class="metric-icon">✧</span></div><strong id="overview-ai">Checking</strong><small id="overview-ai-note">Local model connection</small></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel insight-panel"><div class="panel-heading"><div><div class="eyebrow">CONTEXTUAL INTELLIGENCE</div><h3>Thought bubbles</h3></div><span class="tag">LIVE INSIGHTS</span></div>
+          <div id="thoughts" class="thought-list"><div class="empty-state"><div class="empty-symbol">✧</div><b>Your property context will appear here.</b><p>Run an assessment to let AALAYA connect your observations with current local conditions.</p></div></div>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><div class="eyebrow">HOW IT THINKS</div><h3>Evidence, not guesswork</h3></div></div>
+          <div class="principle"><span>01</span><div><b>Observe</b><p>Start with what you can actually see or hear.</p></div></div>
+          <div class="principle"><span>02</span><div><b>Enrich</b><p>Bring in live location and weather context.</p></div></div>
+          <div class="principle"><span>03</span><div><b>Explain</b><p>Show why a concern matters and what remains unknown.</p></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="assessment" class="page">
+      <div class="page-intro"><div class="eyebrow">PREDICTIVE MAINTENANCE SCREENING</div><h2>Understand what your property may be telling you.</h2><p>Describe the issue in your own words. AALAYA will combine your observations with live local weather where available.</p></div>
+      <div class="content-grid assessment-grid">
+        <article class="panel form-panel">
+          <div class="panel-heading"><div><div class="eyebrow">PROPERTY CONTEXT</div><h3>Tell us what you noticed</h3></div><span class="step-label">01 / INPUT</span></div>
+          <form id="assessment-form">
+            <label>City or locality<input id="city" required placeholder="e.g. Chennai, Coimbatore, Bhubaneswar"></label>
+            <div class="two-fields"><label>Building age<select id="age"><option>Unknown</option><option>0–5 years</option><option>6–15 years</option><option>16–24 years</option><option>25+</option></select></label>
+            <label>Property level<select id="floor"><option>Unknown</option><option>Ground floor</option><option>Middle floor</option><option>Top floor</option><option>Independent house</option></select></label></div>
+            <label>Construction type<select id="material"><option>Unknown</option><option>Concrete / RCC</option><option>Brick masonry</option><option>Steel structure</option><option>Mixed / other</option></select></label>
+            <label>Describe the issue<textarea id="issue" required rows="5" placeholder="Example: A damp patch has appeared on the bedroom ceiling after heavy rain. It seems to be getting wider…"></textarea></label>
+            <button class="primary-btn full-btn" type="submit">Analyse property signals <span>→</span></button>
+          </form>
+        </article>
+        <article class="panel results-panel">
+          <div class="panel-heading"><div><div class="eyebrow">INTELLIGENCE REPORT</div><h3>Assessment results</h3></div><span class="tag">EVIDENCE-LED</span></div>
+          <div id="assessment-result" class="empty-state result-empty"><div class="empty-symbol">⌁</div><b>Your assessment will appear here.</b><p>No property condition has been assumed. Results begin with your observations.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="technicians" class="page">
+      <div class="page-intro"><div class="eyebrow">LOCAL SERVICE DISCOVERY</div><h2>Find a service provider near your property.</h2><p>Search real OpenStreetMap directory entries. AALAYA never fabricates names, ratings or contact details.</p></div>
+      <div class="panel search-panel">
+        <form id="technician-form" class="search-row"><label class="grow">Location<input id="tech-city" required placeholder="Enter city or locality"></label><label>Trade<select id="trade"><option value="all">All available trades</option><option value="plumber">Plumber</option><option value="electrician">Electrician</option><option value="hvac">HVAC / cooling</option></select></label><button class="primary-btn" type="submit">Search providers →</button></form>
+        <div class="data-notice"><b>Transparency notice</b><span>Map listings are not independently verified by AALAYA. Always confirm qualifications, identity, insurance, price and availability before hiring.</span></div>
+      </div>
+      <div id="tech-results" class="tech-grid"><div class="empty-state"><div class="empty-symbol">✳</div><b>Real directory results, when available.</b><p>Enter a location and choose a trade to search.</p></div></div>
+    </section>
+
+    <section id="assistant" class="page">
+      <div class="page-intro"><div class="eyebrow">CONVERSATIONAL PROPERTY INTELLIGENCE</div><h2>A property conversation that understands context.</h2><p>Ask about maintenance, building care, energy, water, rental operations or the latest assessment.</p></div>
+      <div class="chat-layout panel">
+        <div class="chat-top"><div class="assistant-avatar">✧</div><div><b>AALAYA Assistant</b><small id="chat-mode">Checking local language model…</small></div><span class="tag">PROPERTY EXPERT</span></div>
+        <div id="chat-messages" class="chat-messages"><div class="message assistant"><div class="bubble">Hello. I'm your AALAYA property assistant. Tell me what's happening at your property, or ask me anything about maintenance and property care. I'll be clear about what I know, what I'm inferring and what needs an on-site professional.</div></div></div>
+        <div class="suggestions"><button class="suggestion">How can I prevent damp walls?</button><button class="suggestion">What should I check before monsoon?</button><button class="suggestion">How do I choose a reliable electrician?</button></div>
+        <form id="chat-form" class="chat-input"><input id="chat-text" placeholder="Ask AALAYA anything…" autocomplete="off" required><button class="send-btn" aria-label="Send message">↑</button></form>
+        <div class="chat-foot">AI responses can be wrong. Verify safety-critical advice with a qualified professional.</div>
+      </div>
+    </section>
+
+    <footer><span>AALAYA AI</span><span>Weather by Open-Meteo · Map data © OpenStreetMap contributors</span><span>Prototype · Evidence-first intelligence</span></footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
