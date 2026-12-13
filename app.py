@@ -254,8 +254,13 @@ def gemini_chat(messages, context):
         "contents": contents,
         "generationConfig": {"temperature": 0.35},
     }
-    r = requests.post(url, params={"key": GEMINI_API_KEY}, json=payload, timeout=45)
-    r.raise_for_status()
+    r = requests.post(url, headers={"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}, json=payload, timeout=45)
+    if not r.ok:
+        try:
+            msg = r.json().get("error", {}).get("message", r.text[:200])
+        except Exception:
+            msg = r.text[:200]
+        raise RuntimeError(f"HTTP {r.status_code}: {msg}")
     candidates = r.json().get("candidates") or []
     parts = (candidates[0].get("content") or {}).get("parts") or [] if candidates else []
     return "".join(p.get("text", "") for p in parts)
@@ -289,8 +294,8 @@ def chat():
     if GEMINI_API_KEY:
         try:
             return jsonify({"reply": gemini_chat(messages, context), "mode": "cloud-ai", "model": GEMINI_MODEL})
-        except Exception:
-            return jsonify({"reply": "Cloud AI (Gemini) request failed. Check GEMINI_API_KEY and quota.", "mode": "setup-needed"})
+        except Exception as e:
+            return jsonify({"reply": f"Cloud AI (Gemini) error: {e}", "mode": "setup-needed"})
     if OPENAI_API_KEY:
         try:
             return jsonify({"reply": openai_chat(messages, context), "mode": "cloud-ai", "model": OPENAI_MODEL})
